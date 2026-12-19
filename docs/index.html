@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Qué hace popular a una canción en Spotify? | Proyecto de Ciencia de Datos</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #1db954;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(29, 185, 84, 0.15);
+      color: var(--accent);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.1rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .kpi-label { font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p.desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; }
+    canvas { width: 100% !important; max-height: 300px; }
+    .hallazgos {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .hallazgos h2 { margin-bottom: 1rem; color: var(--accent); }
+    .hallazgos ul { padding-left: 1.25rem; }
+    .hallazgos li { margin-bottom: 0.65rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Fundamentos de Ciencia de Datos · ISIL 2026-20</span>
+      <h1>¿Qué atributos musicales se asocian con mayor popularidad en Spotify?</h1>
+      <p class="subtitle">
+        Análisis exploratorio de 28,350 canciones únicas (tras limpiar 32,833 registros originales) para ayudar a
+        productores musicales y curadores de playlists a entender qué caracteriza a los géneros más populares.
+      </p>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-value">32,833</div>
+        <div class="kpi-label">Registros iniciales</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">28,350</div>
+        <div class="kpi-label">Canciones únicas limpias</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">4,476</div>
+        <div class="kpi-label">Duplicados removidos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Géneros analizados</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. Popularidad promedio por género</h2>
+        <p class="desc">¿Qué género alcanza mayor popularidad promedio en Spotify?</p>
+        <canvas id="chartPop"></canvas>
+      </div>
+      <div class="card">
+        <h2>2. Bailabilidad vs. Energía promedio</h2>
+        <p class="desc">¿Cómo se equilibran el ritmo bailable y la intensidad energética en cada género?</p>
+        <canvas id="chartDanceEnergy"></canvas>
+      </div>
+      <div class="card">
+        <h2>3. Positividad musical (Valencia) por género</h2>
+        <p class="desc">¿Qué géneros transmiten un tono más alegre o positivo?</p>
+        <canvas id="chartValence"></canvas>
+      </div>
+      <div class="card">
+        <h2>4. Duración promedio por género (minutos)</h2>
+        <p class="desc">¿Cuánto duran en promedio las canciones según su estilo?</p>
+        <canvas id="chartDuration"></canvas>
+      </div>
+    </section>
+
+    <section class="hallazgos">
+      <h2>Principales Hallazgos</h2>
+      <ul>
+        <li><strong>El Pop lidera la popularidad (45.91 pts):</strong> Supera al Rap (41.85) y al Latin (41.45), mientras que el EDM registra la menor popularidad promedio (30.68) en este conjunto de playlists.</li>
+        <li><strong>Alta energía no garantiza popularidad:</strong> El EDM tiene la energía más alta (0.810), pero la menor popularidad y la valencia más baja (0.397).</li>
+        <li><strong>Ritmo y alegría en Rap y Latin:</strong> El Rap lidera en bailabilidad (0.716) y el Latin destaca por combinar alta bailabilidad (0.711) con la mayor positividad/valencia (0.607).</li>
+        <li><strong>Canciones más cortas en géneros urbanos:</strong> Rap (3.56 min), Latin (3.62 min) y Pop (3.64 min) son notablemente más breves que el Rock (4.14 min) y el R&amp;B (4.01 min).</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        Fuente de datos: <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21" target="_blank">TidyTuesday (2020-01-21) - Spotify Songs Dataset</a>
+        · Procesamiento realizado con Python (pandas, matplotlib, seaborn).
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const generos = ['POP', 'RAP', 'LATIN', 'ROCK', 'R&B', 'EDM'];
+    const popularidad = [45.91, 41.85, 41.45, 39.70, 35.93, 30.68];
+    const bailabilidad = [0.638, 0.716, 0.711, 0.519, 0.667, 0.658];
+    const energia = [0.701, 0.650, 0.710, 0.733, 0.589, 0.810];
+    const valencia = [0.502, 0.505, 0.607, 0.533, 0.538, 0.397];
+    const duracion = [3.64, 3.56, 3.62, 4.14, 4.01, 3.77];
+
+    const commonOptions = {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#f8fafc' } } },
+      scales: {
+        x: { ticks: { color: '#cbd5e1' }, grid: { color: '#334155' } },
+        y: { ticks: { color: '#cbd5e1' }, grid: { color: '#334155' } }
+      }
+    };
+
+    new Chart(document.getElementById('chartPop'), {
+      type: 'bar',
+      data: {
+        labels: generos,
+        datasets: [{ label: 'Popularidad media (0-100)', data: popularidad, backgroundColor: '#1db954', borderRadius: 6 }]
+      },
+      options: commonOptions
+    });
+
+    new Chart(document.getElementById('chartDanceEnergy'), {
+      type: 'bar',
+      data: {
+        labels: generos,
+        datasets: [
+          { label: 'Bailabilidad', data: bailabilidad, backgroundColor: '#38bdf8', borderRadius: 4 },
+          { label: 'Energía', data: energia, backgroundColor: '#f59e0b', borderRadius: 4 }
+        ]
+      },
+      options: commonOptions
+    });
+
+    new Chart(document.getElementById('chartValence'), {
+      type: 'bar',
+      data: {
+        labels: generos,
+        datasets: [{ label: 'Valencia media (0-1)', data: valencia, backgroundColor: '#a855f7', borderRadius: 6 }]
+      },
+      options: commonOptions
+    });
+
+    new Chart(document.getElementById('chartDuration'), {
+      type: 'line',
+      data: {
+        labels: generos,
+        datasets: [{
+          label: 'Duración promedio (min)',
+          data: duracion,
+          borderColor: '#1db954',
+          backgroundColor: 'rgba(29, 185, 84, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: commonOptions
+    });
+  </script>
+</body>
+</html>

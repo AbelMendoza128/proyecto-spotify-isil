@@ -1,0 +1,76 @@
+{
+  "limpieza": {
+    "registros_iniciales": 32833,
+    "nulos_iniciales": 15,
+    "duplicados_eliminados": 4476,
+    "registros_finales": 28350,
+    "registros_removidos": 4483
+  },
+  "estadisticas": {
+    "globales": {
+      "total_canciones": 28350,
+      "total_artistas": 10691,
+      "popularidad_promedio": 39.34,
+      "popularidad_mediana": 42.0,
+      "bailabilidad_promedio": 0.653,
+      "energia_promedio": 0.698,
+      "duracion_promedio_min": 3.78
+    },
+    "por_genero": [
+      {
+        "playlist_genre": "POP",
+        "canciones": 5132,
+        "popularidad_media": 45.905,
+        "bailabilidad_media": 0.638,
+        "energia_media": 0.701,
+        "valencia_media": 0.502,
+        "duracion_media_min": 3.635
+      },
+      {
+        "playlist_genre": "RAP",
+        "canciones": 5397,
+        "popularidad_media": 41.854,
+        "bailabilidad_media": 0.716,
+        "energia_media": 0.65,
+        "valencia_media": 0.505,
+        "duracion_media_min": 3.557
+      },
+      {
+        "playlist_genre": "LATIN",
+        "canciones": 4136,
+        "popularidad_media": 41.45,
+        "bailabilidad_media": 0.711,
+        "energia_media": 0.71,
+        "valencia_media": 0.607,
+        "duracion_media_min": 3.621
+      },
+      {
+        "playlist_genre": "ROCK",
+        "canciones": 4304,
+        "popularidad_media": 39.704,
+        "bailabilidad_media": 0.519,
+        "energia_media": 0.733,
+        "valencia_media": 0.533,
+        "duracion_media_min": 4.137
+      },
+      {
+        "playlist_genre": "R&B",
+        "canciones": 4504,
+        "popularidad_media": 35.929,
+        "bailabilidad_media": 0.667,
+        "energia_media": 0.589,
+        "valencia_media": 0.538,
+        "duracion_media_min": 4.008
+      },
+      {
+        "playlist_genre": "EDM",
+        "canciones": 4877,
+        "popularidad_media": 30.678,
+        "bailabilidad_media": 0.658,
+        "energia_media": 0.81,
+        "valencia_media": 0.397,
+        "duracion_media_min": 3.767
+      }
+    ]
+  }
+}
