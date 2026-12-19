@@ -9,7 +9,7 @@ Proyecto final del curso **Fundamentos de Ciencia de Datos (ISIL 2026-20)**.
 - `data/spotify_songs.csv`: Dataset público original de TidyTuesday (2020-01-21).
 - `src/analisis_spotify.py`: Script en Python (`pandas`, `matplotlib`, `seaborn`) para limpieza, cálculo de estadísticas y generación de gráficos.
 - `docs/index.html`: Página web pública con los resultados y visualizaciones interactivas.
-- `INFORME_TRABAJO_FINAL.md`: Borrador completo del informe escrito (listo para exportar a PDF).
+
 
 ## Resultados de limpieza
 - **Registros iniciales:** 32,833
